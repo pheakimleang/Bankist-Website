@@ -38,12 +38,15 @@ document.addEventListener('keydown', function (e) {
 //note
 const btnScrollTo = document.querySelector('.btn--scroll-to');
 const section1 = document.querySelector('#section--1');
-
-btnScrollTo.addEventListener('click', function (e) {
-  const s1coord = section1.getBoundingClientRect();
-  console.log(s1coord);
-  window.scrollTo({
-    top: s1coord.top + window.scrollY,
-    behavior: 'smooth',
-  });
-});
+//old style
+// btnScrollTo.addEventListener('click', function (e) {
+//   const s1coord = section1.getBoundingClientRect();
+//   console.log(s1coord);
+//   window.scrollTo({
+//     top: s1coord.top + window.scrollY,
+//     behavior: 'smooth',
+//   });
+// });
+btnScrollTo.addEventListener('click', () =>
+  section1.scrollIntoView({ behavior: 'smooth' }),
+);
