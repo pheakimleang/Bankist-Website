@@ -2,6 +2,7 @@
 
 // Modal window
 
+const header = document.querySelector('.header');
 const modal = document.querySelector('.modal');
 const overlay = document.querySelector('.overlay');
 const btnCloseModal = document.querySelector('.btn--close-modal');
@@ -35,3 +36,14 @@ document.addEventListener('keydown', function (e) {
 });
 
 //note
+const btnScrollTo = document.querySelector('.btn--scroll-to');
+const section1 = document.querySelector('#section--1');
+
+btnScrollTo.addEventListener('click', function (e) {
+  const s1coord = section1.getBoundingClientRect();
+  console.log(s1coord);
+  window.scrollTo({
+    top: s1coord.top + window.scrollY,
+    behavior: 'smooth',
+  });
+});
