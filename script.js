@@ -7,6 +7,8 @@ const modal = document.querySelector('.modal');
 const overlay = document.querySelector('.overlay');
 const btnCloseModal = document.querySelector('.btn--close-modal');
 const btnsOpenModal = document.querySelectorAll('.btn--show-modal');
+const btnScrollTo = document.querySelector('.btn--scroll-to');
+const section1 = document.querySelector('#section--1');
 
 const openModal = function (e) {
   //note prevent hyperlink(#) jump when click
@@ -35,18 +37,25 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-//note
-const btnScrollTo = document.querySelector('.btn--scroll-to');
-const section1 = document.querySelector('#section--1');
-//old style
-// btnScrollTo.addEventListener('click', function (e) {
-//   const s1coord = section1.getBoundingClientRect();
-//   console.log(s1coord);
-//   window.scrollTo({
-//     top: s1coord.top + window.scrollY,
-//     behavior: 'smooth',
+///////////////////////////////////////////////////////////////
+// Page Navigation
+// document.querySelectorAll('.nav__link').forEach(function (el) {
+//   el.addEventListener('click', function (e) {
+//     e.preventDefault();
+//     const id = this.getAttribute('href');
+//     console.log(id);
+//     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
 //   });
 // });
-btnScrollTo.addEventListener('click', () =>
-  section1.scrollIntoView({ behavior: 'smooth' }),
-);
+
+// 1. add event listener to common parent element
+// 2. ditermind what element originated the event
+document.querySelector('.nav__links').addEventListener('click', function (e) {
+  // console.log(e.target);
+  // Matching Strategy
+  if (e.target.classList.contains('nav__link')) {
+    e.preventDefault();
+    const id = e.target.getAttribute('href');
+    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
+});
