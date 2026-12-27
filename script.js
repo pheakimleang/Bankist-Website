@@ -39,7 +39,7 @@ document.addEventListener('keydown', function (e) {
 
 ///////////////////////////////////////////////////////////////
 // Page Navigation
-
+//note bad way
 // document.querySelectorAll('.nav__link').forEach(function (el) {
 //   el.addEventListener('click', function (e) {
 //     e.preventDefault();
@@ -48,7 +48,7 @@ document.addEventListener('keydown', function (e) {
 //     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
 //   });
 // });
-
+//note better way
 // 1. add event listener to common parent element
 // 2. ditermind what element originated the event
 document.querySelector('.nav__links').addEventListener('click', function (e) {
@@ -59,4 +59,27 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
     const id = e.target.getAttribute('href');
     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
   }
+});
+
+//////////////////////////////////
+// Tabbed Component
+const tabs = document.querySelectorAll('.operations__tab');
+const tabsContainer = document.querySelector('.operations__tab-container');
+const tabsContent = document.querySelectorAll('.operations__content');
+
+tabsContainer.addEventListener('click', function (e) {
+  const clicked = e.target.closest('.operations__tab');
+  //Guard clause
+  if (!clicked) return;
+  console.log(clicked);
+  console.log(clicked.dataset.tab);
+  //remove active class
+  tabs.forEach(t => t.classList.remove('operations__tab--active'));
+  tabsContent.forEach(c => c.classList.remove('operations__content--active'));
+  //add active tab
+  clicked.classList.add('operations__tab--active');
+  //add active content
+  document
+    .querySelector(`.operations__content--${clicked.dataset.tab}`)
+    .classList.add('operations__content--active');
 });
