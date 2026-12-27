@@ -39,6 +39,7 @@ document.addEventListener('keydown', function (e) {
 
 ///////////////////////////////////////////////////////////////
 // Page Navigation
+
 // document.querySelectorAll('.nav__link').forEach(function (el) {
 //   el.addEventListener('click', function (e) {
 //     e.preventDefault();
